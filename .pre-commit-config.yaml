@@ -1,7 +1,7 @@
 # Local hooks: each one runs the project's own toolchain through `uv`, so the
-# versions come from uv.lock and the pinned --ty-version instead of a second set
-# pinned by pre-commit mirrors. The commands match .github/workflows/ci.yml, so
-# `pre-commit run --all-files` is a faithful pre-flight check.
+# versions come from uv.lock instead of a second set pinned by pre-commit
+# mirrors. The commands match .github/workflows/ci.yml, so `pre-commit run
+# --all-files` is a faithful pre-flight check.
 repos:
   - repo: local
     hooks:
@@ -24,7 +24,7 @@ repos:
         name: ty
         # ty checks the project as a whole, so no filenames are passed: this is
         # the command CI runs, verbatim.
-        entry: uv check --preview-features=check-command --ty-version=0.0.74
+        entry: uv run ty check
         language: system
         pass_filenames: false
         types_or: [python, pyi]
