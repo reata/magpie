@@ -130,3 +130,9 @@ dmypy.json
 
 # Jetbrains IDE
 .idea/
+
+# AGENTS.md standard: AI coding-agent instruction files
+AGENTS.md
+AGENTS.override.md
+AGENTS.local.md
+AGENT.md
