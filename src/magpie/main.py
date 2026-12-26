@@ -11,6 +11,7 @@ from typing import cast
 
 import uvicorn
 from a2wsgi import WSGIMiddleware
+from a2wsgi.wsgi_typing import WSGIApp
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -65,7 +66,7 @@ app.include_router(github.router)
 # Mounted after the routers on purpose: Starlette matches in registration order and a Mount handles everything under its
 # prefix, so any route declared below /api/sqllineage would never be reached. sqllineage ships its own WSGI controllers,
 # hence the mount rather than re-declared routes.
-app.mount("/api/sqllineage", cast(ASGIApp, WSGIMiddleware(sqllineage_app)))
+app.mount("/api/sqllineage", cast(ASGIApp, WSGIMiddleware(cast(WSGIApp, sqllineage_app))))
 
 
 @app.exception_handler(RemoteError)
